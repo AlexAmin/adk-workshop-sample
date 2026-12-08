@@ -7,8 +7,8 @@ Código de ejemplo para el reto de depuración del taller: un agente de viajes q
 Necesitas Python 3.11+, [uv](https://docs.astral.sh/uv/) y un proyecto de Google Cloud con tus créditos del taller y la API de Vertex AI (GEAP) habilitada. Si no tienes nada instalado, usa [Cloud Shell](https://shell.cloud.google.com).
 
 ```bash
-git clone https://github.com/AlexAmin/taller-adk-devfest-cdmx.git
-cd taller-adk-devfest-cdmx
+git clone https://github.com/AlexAmin/adk-workshop-sample.git
+cd adk-workshop-sample
 cp .env.example .env    # pon tu GOOGLE_CLOUD_PROJECT
 uv sync
 gcloud auth application-default login   # no hace falta en Cloud Shell
@@ -68,7 +68,7 @@ Aunque el modelo mande `"mex"` en minúsculas, ¿lo encontraría tu código?
 
 ## 4. La solución y más
 
-La rama [`solucion`](https://github.com/AlexAmin/taller-adk-devfest-cdmx/tree/solucion) tiene el agente arreglado y los ejemplos que no caben en una hora:
+La rama [`solucion`](https://github.com/AlexAmin/adk-workshop-sample/tree/solucion) tiene el agente arreglado y los ejemplos que no caben en una hora:
 
 - `skills`: un agente con una skill (`SKILL.md`)
 - `agent_tool`: un coordinador que usa a otro agente como herramienta

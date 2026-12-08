@@ -1,5 +1,5 @@
 [project]
-name = "taller-adk-devfest-cdmx"
+name = "adk-workshop-sample"
 version = "0.1.0"
 description = "Código de ejemplo del taller de ADK en DevFest CDMX 2026."
 requires-python = ">=3.11,<3.14"
