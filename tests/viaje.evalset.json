@@ -1,0 +1,34 @@
+{
+  "eval_set_id": "viaje_cdmx",
+  "name": "viaje_cdmx",
+  "eval_cases": [
+    {
+      "eval_id": "vuelo_cdmx_oaxaca",
+      "conversation": [
+        {
+          "invocation_id": "inv-1",
+          "user_content": {
+            "role": "user",
+            "parts": [{"text": "Busco un vuelo de CDMX a Oaxaca"}]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Encontré dos vuelos de CDMX a Oaxaca: AM401 (08:15, $2,150 MXN) y VB112 (14:30, $1,490 MXN)."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "buscar_vuelos",
+                "args": {"origen_iata": "MEX", "destino_iata": "OAX"}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -79,3 +79,10 @@ La rama [`solucion`](https://github.com/AlexAmin/taller-adk-devfest-cdmx/tree/so
 
 - Documentación de ADK: [adk.dev](https://adk.dev)
 - ADK para Python: [github.com/google/adk-python](https://github.com/google/adk-python)
+
+## Correr la evaluación (rama `solucion`)
+
+```bash
+uv sync --extra eval
+uv run adk eval agents/viajes_roto tests/viaje.evalset.json --config_file_path=tests/test_config.json --print_detailed_results
+```
