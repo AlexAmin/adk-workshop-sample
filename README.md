@@ -19,7 +19,7 @@ Los créditos del taller solo funcionan con Gemini Enterprise Agent Platform (GE
 ## 2. Abre la UI de desarrollo
 
 ```bash
-uv run adk web agents
+uv run adk web --reload_agents agents
 ```
 
 Abre la URL que aparece (normalmente http://localhost:8000). En el selector de arriba a la izquierda hay dos agentes:
@@ -33,7 +33,7 @@ Abre la URL que aparece (normalmente http://localhost:8000). En el selector de a
 
 Elige `viajes_roto` y pregúntale:
 
-> ¿Qué vuelos hay de la Ciudad de México a Oaxaca?
+> ¿Qué vuelos hay de CDMX a Oaxaca?
 
 El catálogo **sí tiene** dos vuelos de CDMX a Oaxaca, pero el agente no los encuentra. ¿Por qué?
 
@@ -43,7 +43,7 @@ No adivines leyendo el código primero. Usa `adk web` para ver qué pasó:
 - **Request**: lo que ADK le mandó al modelo. ¿Qué sabe el modelo sobre `buscar_vuelos` y sus parámetros?
 - **Trace**: cuánto tardó cada paso.
 
-Cuando encuentres el problema, arréglalo en `agents/viajes_roto/agent.py`. `adk web` recarga el agente solo; empieza una sesión nueva y vuelve a preguntar.
+Cuando encuentres el problema, arréglalo en `agents/viajes_roto/agent.py`. Con `--reload_agents`, `adk web` carga tu cambio al guardar; empieza una sesión nueva (**+ New Session**) y vuelve a preguntar. Si lo arrancaste sin esa opción, detenlo con Ctrl+C y vuelve a correrlo.
 
 <details>
 <summary>Pista 1</summary>
