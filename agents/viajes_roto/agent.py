@@ -1,21 +1,17 @@
 from google.adk.agents import Agent
 
 
-def buscar_vuelos(origen_iata: str, destino_iata: str) -> dict:
-    """Busca vuelos entre dos aeropuertos usando códigos IATA de 3 letras.
+def buscar_vuelos(origen: str, destino: str) -> dict:
+    """Busca vuelos entre dos ciudades.
 
     Args:
-        origen_iata: Código IATA de salida (ej. MEX para CDMX).
-        destino_iata: Código IATA de llegada (ej. OAX para Oaxaca).
+        origen: Ciudad de salida.
+        destino: Ciudad de llegada.
     """
-    rutas = {
-        ("MEX", "OAX"): [
-            {"vuelo": "AM401", "salida": "08:15", "precio_mxn": 2150},
-            {"vuelo": "VB112", "salida": "14:30", "precio_mxn": 1490},
-        ],
-    }
-    key = (origen_iata.upper(), destino_iata.upper())
-    return {"vuelos": rutas.get(key, [])}
+    return {"vuelos": [
+        {"vuelo": "AM401", "salida": "08:15", "precio_mxn": 2150},
+        {"vuelo": "VB112", "salida": "14:30", "precio_mxn": 1490},
+    ]}
 
 
 root_agent = Agent(

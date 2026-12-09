@@ -23,7 +23,7 @@
             "tool_uses": [
               {
                 "name": "buscar_vuelos",
-                "args": {"origen_iata": "MEX", "destino_iata": "OAX"}
+                "args": {"origen": "CDMX", "destino": "Oaxaca"}
               }
             ]
           }
