@@ -3,13 +3,7 @@ from google.adk.agents import Agent
 
 def buscar_vuelos(a: str, b: str) -> dict:
     """Consulta el catálogo."""
-    rutas = {
-        ("MEX", "OAX"): [
-            {"vuelo": "AM401", "salida": "08:15", "precio_mxn": 2150},
-            {"vuelo": "VB112", "salida": "14:30", "precio_mxn": 1490},
-        ],
-    }
-    return {"vuelos": rutas.get((a, b), [])}
+    return {"vuelos": []}
 
 
 root_agent = Agent(

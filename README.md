@@ -35,11 +35,11 @@ Elige `viajes_roto` y pregúntale:
 
 > ¿Qué vuelos hay de CDMX a Oaxaca?
 
-El catálogo **sí tiene** dos vuelos de CDMX a Oaxaca, pero el agente no los encuentra. ¿Por qué?
+Debería encontrar dos vuelos de CDMX a Oaxaca (AM401 y VB112), pero el agente dice que no hay. ¿Por qué?
 
 No adivines leyendo el código primero. Usa `adk web` para ver qué pasó:
 
-- **Events**: cada paso del turno. Haz clic en la llamada a `buscar_vuelos`. ¿Con qué argumentos la llamó el modelo?
+- **Events**: cada paso del turno. Haz clic en la llamada a `buscar_vuelos`. ¿Con qué argumentos la llamó el modelo, y qué le devolvió la tool?
 - **Request**: lo que ADK le mandó al modelo. ¿Qué sabe el modelo sobre `buscar_vuelos` y sus parámetros?
 - **Trace**: cuánto tardó cada paso.
 
@@ -48,21 +48,21 @@ Cuando encuentres el problema, arréglalo en `agents/viajes_roto/agent.py`. Con 
 <details>
 <summary>Pista 1</summary>
 
-Compara los argumentos de la llamada en **Events** con las llaves del diccionario `rutas`.
+En **Events**, el modelo sí llamó a `buscar_vuelos` con CDMX y Oaxaca. Mira la respuesta de la tool: ¿qué trae `vuelos`?
 
 </details>
 
 <details>
 <summary>Pista 2</summary>
 
-El modelo solo conoce tu función por su nombre, los nombres de sus parámetros y su docstring. ¿Qué le dicen `a`, `b` y "Consulta el catálogo"?
+El modelo no inventó nada: respondió con lo que le dio tu código. Abre `buscar_vuelos`: ¿qué regresa?
 
 </details>
 
 <details>
 <summary>Pista 3</summary>
 
-Aunque el modelo mande `"mex"` en minúsculas, ¿lo encontraría tu código?
+Ya que regrese los vuelos, ponle nombres claros: el modelo solo conoce tu función por su nombre, sus parámetros y su docstring. ¿Qué le dicen `a`, `b` y "Consulta el catálogo"?
 
 </details>
 
